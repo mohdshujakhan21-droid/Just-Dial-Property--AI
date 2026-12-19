@@ -383,10 +383,11 @@
         }
         if (reply) appendMessage(reply, false);
         if (leadData) renderSmartSummary(leadData);
-      } else {
-        appendMessage("For immediate assistance, call Ravi Tripathi Ji (Just Dial Property) at +91 95552 71204 / 81306 89998.", false);
+            } else {
+        const errMsg = (data && data.error && data.error.message) ? data.error.message : "API Error - Check Key";
+        appendMessage("⚠️ " + errMsg, false);
       }
-    } catch (err) {
+
       typingEl.style.display = "none";
       appendMessage("Please contact Ravi Tripathi Ji at +91 95552 71204 (Office G-30, One Mart Mall, Sec 6 Vasundhara).", false);
     }
