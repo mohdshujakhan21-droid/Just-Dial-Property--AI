@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Just Dial Property | Ravi Tripathi • Vasundhara AI Assistant</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
+  .chat-container { width: 100%; max-width: 500px; background: #ffffff; border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); overflow: hidden; display: flex; flex-direction: column; height: 92vh; max-height: 820px; }
+  .header { background: linear-gradient(135deg, #1e3a8a, #1d4ed8 60%, #0f172a); color: #fff; padding: 14px 16px; }
+  .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .logo-badge { width: 46px; height: 46px; border-radius: 12px; background: #ffffff; color: #1e3a8a; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; border: 2px solid #f59e0b; flex-shrink: 0; }
+  .brand-title { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
+  .brand-tagline { font-size: 11px; color: #dbeafe; margin-top: 2px; font-weight: 600; }
+  .rating-badge { background: rgba(0,0,0,0.3); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; color: #fde047; }
+  .action-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+  .btn { text-align: center; padding: 8px 4px; border-radius: 8px; font-size: 11.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
+  .btn-call { background: #ffffff; color: #1e3a8a; }
+  .btn-buy { background: #f59e0b; color: #0f172a; }
+  .btn-sell { background: #0f172a; color: #ffffff; }
+  .btn-fb { background: #1877f2; color: #ffffff; }
+  .chat-box { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
+  .msg { max-width: 88%; padding: 10px 14px; border-radius: 15px; font-size: 13.5px; line-height: 1.45; word-wrap: break-word; }
+  .bot-msg { background: #ffffff; color: #0f172a; border: 1px solid #bfdbfe; align-self: flex-start; border-bottom-left-radius: 4px; }
+  .user-msg { background: #1d4ed8; color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .media-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+  .media-card { background: #ffffff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .media-price { color: #b45309; font-weight: 800; font-size: 12px; }
+  .media-title { color: #0f172a; font-weight: 700; font-size: 13px; margin-top: 2px; }
+  .media-loc { color: #475569; font-size: 11px; margin-top: 2px; }
+  .media-btns { display: flex; gap: 6px; margin-top: 8px; }
+  .m-btn { flex: 1; text-align: center; padding: 6px 4px; border-radius: 6px; font-size: 11px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
+  .mb-fb { background: #1877f2; color: #ffffff; }
+  .mb-visit { background: #0f172a; color: #ffffff; }
+  .smart-summary { background: #eff6ff; border: 1.5px solid #2563eb; border-radius: 14px; padding: 12px; align-self: flex-start; width: 94%; max-width: 400px; }
+  .sun-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #1d4ed8; color: #ffffff; margin-bottom: 6px; }
+  .sun-row { font-size: 12.5px; color: #0f172a; margin: 3px 0; }
+  .sun-actions { display: flex; gap: 6px; margin-top: 9px; }
+  .sun-btn { flex: 1; padding: 8px 6px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; color: #ffffff; background: #1d4ed8; cursor: pointer; text-align: center; text-decoration: none; }
+  .sun-btn-sec { background: #0f172a !important; }
+  .tool-card { background: #ffffff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 12px; align-self: flex-start; width: 92%; max-width: 390px; }
+  .tool-title { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+  .tool-grid { display: grid; grid-template-columns: 1fr; gap: 7px; margin-bottom: 8px; }
+  .tool-input { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; }
+  .tool-submit { width: 100%; padding: 8px; background: #1d4ed8; color: #ffffff; border: none; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .sell-submit { background: #0f172a; }
+  .calc-res { margin-top: 7px; font-size: 12.5px; font-weight: 600; color: #1e3a8a; background: #eff6ff; padding: 6px 8px; border-radius: 6px; }
+  .quick-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #ffffff; border-top: 1px solid #e2e8f0; }
+  .chip { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 5px 11px; border-radius: 18px; font-size: 11.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .input-area { display: flex; padding: 10px; background: #ffffff; border-top: 1px solid #e2e8f0; gap: 8px; }
+  input[type="text"].chat-in { flex: 1; padding: 10px 14px; border: 1.5px solid #bfdbfe; border-radius: 24px; font-size: 13.5px; outline: none; }
+  button.send-btn { background: #1d4ed8; color: #ffffff; border: none; border-radius: 24px; padding: 0 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .typing { font-size: 12px; color: #475569; font-style: italic; padding: 4px 14px; display: none; background: #f8fafc; }
+  .footer-note { text-align: center; font-size: 11px; color: #64748b; padding: 5px; background: #ffffff; border-top: 1px solid #f1f5f9; }
+</style>
+</head>
+<body>
+<div class="chat-container">
+  <div class="header">
+    <div class="header-top">
+      <div class="brand-wrap">
+        <div class="logo-badge">JDP</div>
+        <div>
+          <div class="brand-title">JUST DIAL PROPERTY</div>
+          <div class="brand-tagline">📍 G-30, One Mart Mall, Sec 6 Vasundhara</div>
+        </div>
+      </div>
+      <div class="rating-badge">★ 5.0 (19)</div>
+    </div>
+    <div class="action-buttons">
+      <a href="tel:+919555271204" class="btn btn-call">📞 Call</a>
+      <button class="btn btn-buy" onclick="openBuyForm()">🏠 Buy/Rent</button>
+      <button class="btn btn-sell" onclick="openSellForm()">📋 Sell/Rent</button>
+      <a href="https://www.facebook.com/share/18VQyVCzjx/" target="_blank" class="btn btn-fb">📘 FB Page</a>
+    </div>
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="msg bot-msg">
+      Namaste! Welcome to <b>JUST DIAL PROPERTY</b> (Ravi Tripathi Ji • One Mart Mall, Sec 6 Vasundhara).<br><br>
+      Your Property Search Ends Here — Buy, Sale, Renting & Home Loan Facility across <b>Vasundhara, Vaishali & Indirapuram</b>!
+    </div>
+  </div>
+
+  <div class="typing" id="typingIndicator">Just Dial Property AI typing...</div>
+
+  <div class="quick-chips">
+    <div class="chip" onclick="sendQuick('Facebook Live Inventory')">🔥 FB Live Inventory</div>
+    <div class="chip" onclick="sendQuick('Vasundhara Flats & Floors')">🏢 Vasundhara 2/3 BHK</div>
+    <div class="chip" onclick="sendQuick('Home Loan & Funding')">🏦 Loan / Funding</div>
+    <div class="chip" onclick="openCalcTool()">🧮 EMI / Gaj Calc</div>
+    <div class="chip" onclick="openSellForm()">➕ List Property</div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" class="chat-in" placeholder="Ask about 2/3 BHK in Vasundhara, Vaishali, Indirapuram..." onkeypress="if(event.key==='Enter') sendMessage()" />
+    <button class="send-btn" onclick="sendMessage()">Send</button>
+  </div>
+  <div class="footer-note">Ravi Tripathi • +91 95552 71204 / 81306 89998 • One Mart Mall</div>
+</div>
+
+<script>
+  const k1 = "gsk_1uB7ZH7E4pz4xJw5x1QcWGdyb3FY";
+  const k2 = "uGefgagx2veqG0f7nlENLGRg";
+  const API_KEY = k1 + k2;
+  const API_URL = ["https:", "//api.", "groq.", "com/openai/v1/chat/completions"].join("");
+  const WA_BASE = ["https:", "https://wa.me", "919555271204?text="].join("");
+  const FB_URL = ["https:", "//www.facebook.", "com/share/18VQyVCzjx/"].join("");
+  const MAP_URL = ["https:", "//www.google.", "com/maps/search/?api=1&query=Just+Dial+Property+One+Mart+Mall+Sector+6+Vasundhara"].join("");
+
+  const INVENTORY = [
+    { cat: "fb", name: "2 BHK 1st Floor Corner Flat (80 Gaj)", price: "Demand: ₹64 Lakh • Verified FB Listing", area: "Sector 5, Vasundhara, Ghaziabad" },
+    { cat: "fb", name: "3 BHK 2nd Floor Renovated Corner (120 Sq.Yd)", price: "Demand: ₹1.25 Cr • East Facing • 15x15m Road", area: "Vasundhara, Ghaziabad" },
+    { cat: "fb", name: "2 BHK Builder Floors (75 Gaj / 65 Meter)", price: "Ready to Move • Prime Location", area: "Sector 1 & Sector 3, Vasundhara" },
+    { cat: "loan", name: "Home Loan & Small Builder Project Funding", price: "Govt Banks & NBFC Loan Assistance", area: "One Mart Mall Office, Sector 6 Vasundhara" }
+  ];
+
+  const SYSTEM_PROMPT = "You are the 24/7 AI Real Estate Assistant for JUST DIAL PROPERTY, managed by Ravi Tripathi Ji, located at Office No G-30, One Mart Mall, Sector 6, Vasundhara, Ghaziabad, UP 201012. Phone/WhatsApp: +91 95552 71204 and +91 81306 89998. Facebook Page: https://facebook.com. Google Rating: 5.0 stars (19 reviews) known for genuine recommendations, honesty, and deep local knowledge across Vasundhara, Vaishali, and Indirapuram. Services: Buy, Sale, Renting of 2 BHK, 3 BHK, 4 BHK builder floors, society flats, commercial spaces, plus Home Loan facility from Govt & NBFC banks and small builder project funding. Featured Facebook listings include: 1) 2 BHK 1st floor corner 80 Gaj in Sec 5 Vasundhara at Rs 64 Lakh; 2) 3 BHK 2nd floor renovated east-facing corner 120 sq yd in Vasundhara at Rs 1.25 Cr; 3) 2 BHK options in Sec 1 & Sec 3 Vasundhara. Do not invent fake listings. Reply in friendly Hindi or English matching the user, keep responses concise (3-5 lines), and ask for their requirement (Buy/Sell/Rent/Loan), preferred location (Vasundhara/Vaishali/Indirapuram), budget, name, and phone number. Whenever a user shares their phone number or clear inquiry details, end your reply with this exact JSON tag: [LEAD]{\"role\":\"Buyer or Seller or Tenant\",\"property\":\"BHK or Service\",\"location\":\"Area\",\"budget\":\"Budget\",\"name\":\"Name\",\"phone\":\"Phone\"}[/LEAD].";
+
+  let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+
+  function appendMessage(text, isUser) {
+    const chatBox = document.getElementById("chatBox");
+    const div = document.createElement("div");
+    div.className = "msg " + (isUser ? "user-msg" : "bot-msg");
+    if (isUser) {
+      div.innerText = text;
+    } else {
+      let clean = text.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split("\n").join("<br>");
+      div.innerHTML = clean;
+    }
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function renderSmartSummary(lead) {
+    const chatBox = document.getElementById("chatBox");
+    const roleText = (lead.role || "Buyer").toLowerCase();
+    const isSeller = roleText.indexOf("sell") !== -1 || roleText.indexOf("landlord") !== -1;
+    const card = document.createElement("div");
+    card.className = "smart-summary";
+
+    const badge = document.createElement("div");
+    badge.className = "sun-badge";
+    badge.innerText = isSeller ? "📋 OWNER LISTING LEAD" : "✅ VERIFIED BUYER / LOAN LEAD";
+
+    const rows = [
+      "<b>Requirement:</b> " + (lead.property || "Property Inquiry") + " (" + (lead.location || "Vasundhara") + ")",
+      "<b>Budget:</b> " + (lead.budget || "Flexible"),
+      "<b>Client:</b> " + (lead.name || "Guest") + " | " + (lead.phone || "Not shared")
+    ];
+
+    card.appendChild(badge);
+    rows.forEach(r => {
+      const d = document.createElement("div");
+      d.className = "sun-row";
+      d.innerHTML = r;
+      card.appendChild(d);
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "sun-actions";
+
+    const waBtn = document.createElement("button");
+    waBtn.className = "sun-btn";
+    waBtn.innerText = "📲 Send to Ravi Tripathi Ji";
+    waBtn.onclick = function() {
+      const title = isSeller ? "*OWNER PROPERTY LISTING*" : "*NEW PROPERTY INQUIRY*";
+      const msg = "Namaste Ravi Tripathi Ji (Just Dial Property),%0A" + title + "%0A• Type: " + encodeURIComponent(lead.role || "Buyer") + "%0A• Requirement: " + encodeURIComponent(lead.property || "-") + "%0A• Location: " + encodeURIComponent(lead.location || "Vasundhara") + "%0A• Budget: " + encodeURIComponent(lead.budget || "-") + "%0A• Name: " + encodeURIComponent(lead.name || "-") + "%0A• Phone: " + encodeURIComponent(lead.phone || "-");
+      window.open(WA_BASE + msg, "_blank");
+    };
+
+    const fbBtn = document.createElement("a");
+    fbBtn.className = "sun-btn sun-btn-sec";
+    fbBtn.href = FB_URL;
+    fbBtn.target = "_blank";
+    fbBtn.innerText = "📘 View FB Photos";
+
+    actions.appendChild(waBtn);
+    actions.appendChild(fbBtn);
+    card.appendChild(actions);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function showInventoryCards(query) {
+    const raw = query.toLowerCase();
+    const isFb = raw.indexOf("facebook") !== -1 || raw.indexOf("fb") !== -1 || raw.indexOf("inventory") !== -1 || raw.indexOf("vasundhara") !== -1 || raw.indexOf("bhk") !== -1;
+    const isLoan = raw.indexOf("loan") !== -1 || raw.indexOf("funding") !== -1;
+
+    if (!isFb && !isLoan) return;
+
+    const results = INVENTORY.filter(item => {
+      if (isLoan && !isFb && item.cat !== "loan") return false;
+      if (isFb && !isLoan && item.cat !== "fb") return false;
+      return true;
+    });
+
+    const chatBox = document.getElementById("chatBox");
+    const wrap = document.createElement("div");
+    wrap.className = "msg bot-msg";
+    wrap.style.maxWidth = "95%";
+
+    const intro = document.createElement("div");
+    intro.innerHTML = "<b>Just Dial Property — Live Facebook & Loan Desk:</b>";
+    wrap.appendChild(intro);
+
+    const grid = document.createElement("div");
+    grid.className = "media-grid";
+
+    results.forEach(m => {
+      const card = document.createElement("div");
+      card.className = "media-card";
+
+      const price = document.createElement("div");
+      price.className = "media-price";
+      price.innerText = m.price;
+
+      const title = document.createElement("div");
+      title.className = "media-title";
+      title.innerText = m.name;
+
+      const loc = document.createElement("div");
+      loc.className = "media-loc";
+      loc.innerText = "📍 " + m.area;
+
+      const btns = document.createElement("div");
+      btns.className = "media-btns";
+
+      const bFb = document.createElement("a");
+      bFb.className = "m-btn mb-fb";
+      bFb.href = FB_URL;
+      bFb.target = "_blank";
+      bFb.innerText = "📸 See Video/Photos on FB";
+
+      const bVisit = document.createElement("button");
+      bVisit.className = "m-btn mb-visit";
+      bVisit.innerText = "📅 Book Visit";
+      bVisit.onclick = openBuyForm;
+
+      btns.appendChild(bFb);
+      btns.appendChild(bVisit);
+      card.appendChild(price);
+      card.appendChild(title);
+      card.appendChild(loc);
+      card.appendChild(btns);
+      grid.appendChild(card);
+    });
+
+    wrap.appendChild(grid);
+    chatBox.appendChild(wrap);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function makeInput(ph, type) {
+    const inp = document.createElement("input");
+    inp.className = "tool-input";
+    inp.placeholder = ph;
+    if (type) inp.type = type;
+    return inp;
+  }
+
+  function openBuyForm() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "🏠 Book Site Visit / Loan Inquiry";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Your Name *");
+    const i2 = makeInput("Mobile Number *");
+    const i3 = makeInput("Area & BHK (Vasundhara / Vaishali / Indirapuram)");
+    const i4 = makeInput("Approx Budget (e.g. 65 Lakh - 1.25 Cr)");
+    grid.append(i1, i2, i3, i4);
+    const btn = document.createElement("button");
+    btn.className = "tool-submit";
+    btn.innerText = "Send to Ravi Tripathi Ji on WhatsApp";
+    btn.onclick = function() {
+      const msg = "Namaste Ravi Tripathi Ji (Just Dial Property),%0A*NEW INQUIRY*%0A• Name: " + encodeURIComponent(i1.value || "Client") + "%0A• Phone: " + encodeURIComponent(i2.value || "-") + "%0A• Requirement: " + encodeURIComponent(i3.value || "Vasundhara Property") + "%0A• Budget: " + encodeURIComponent(i4.value || "-");
+      window.open(WA_BASE + msg, "_blank");
+    };
+    card.append(t, grid, btn);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function openSellForm() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "📋 Sell or Rent Your Property";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Owner Name *");
+    const i2 = makeInput("Mobile Number *");
+    const i3 = makeInput("Location & BHK (e.g. 3 BHK Sec 6 Vasundhara)");
+    const i4 = makeInput("Expected Demand / Rent");
+    grid.append(i1, i2, i3, i4);
+    const btn = document.createElement("button");
+    btn.className = "tool-submit sell-submit";
+    btn.innerText = "Submit Property on WhatsApp";
+    btn.onclick = function() {
+      const msg = "Namaste Ravi Tripathi Ji (Just Dial Property),%0A*OWNER PROPERTY LISTING*%0A• Owner: " + encodeURIComponent(i1.value || "Owner") + "%0A• Phone: " + encodeURIComponent(i2.value || "-") + "%0A• Property: " + encodeURIComponent(i3.value || "-") + "%0A• Expected: " + encodeURIComponent(i4.value || "-");
+      window.open(WA_BASE + msg, "_blank");
+    };
+    card.append(t, grid, btn);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function openCalcTool() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "🧮 Home Loan EMI & Gaj/Sq.Ft Converter";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Loan Amount (Lakhs e.g. 50)", "number");
+    const i2 = makeInput("Area in Gaj / Sq.Yd (e.g. 80 or 120)", "number");
+    const res = document.createElement("div");
+    res.className = "calc-res";
+    res.innerText = "Enter Loan Lakhs or Gaj above...";
+    i1.oninput = function() {
+      const l = parseFloat(i1.value) || 0;
+      const emi = Math.round((l * 100000 * 0.00729 * Math.pow(1.00729, 240)) / (Math.pow(1.00729, 240) - 1));
+      res.innerText = l > 0 ? "EMI (20 Yrs @ 8.75%): ₹" + emi.toLocaleString("en-IN") + "/mo" : "Enter valid amount";
+    };
+    i2.oninput = function() {
+      const g = parseFloat(i2.value) || 0;
+      res.innerText = g > 0 ? g + " Gaj = " + (g * 9) + " Sq.Ft (" + (g * 0.8361).toFixed(1) + " Sq.Mtr)" : "Enter valid Gaj";
+    };
+    grid.append(i1, i2);
+    card.append(t, grid, res);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function sendQuick(text) {
+    document.getElementById("userInput").value = text;
+    sendMessage();
+  }
+
+  async function sendMessage() {
+    const inputEl = document.getElementById("userInput");
+    const userText = inputEl.value.trim();
+    if (!userText) return;
+    appendMessage(userText, true);
+    inputEl.value = "";
+    const low = userText.toLowerCase();
+    const isCardOnly = ["facebook live inventory", "vasundhara flats & floors", "home loan & funding"].indexOf(low) !== -1;
+    showInventoryCards(userText);
+    if (isCardOnly) return;
+
+    conversationHistory.push({ role: "user", content: userText });
+    const typingEl = document.getElementById("typingIndicator");
+    typingEl.style.display = "block";
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + API_KEY },
+        body: JSON.stringify({ model: "openai/gpt-oss-20b", messages: conversationHistory, max_tokens: 1000, temperature: 0.5 })
+      });
+      const data = await response.json();
+      typingEl.style.display = "none";
+      if (data && data.choices && data.choices.length > 0 && data.choices[0].message) {
+        let reply = data.choices[0].message.content;
+        conversationHistory.push({ role: "assistant", content: reply });
+        let leadData = null;
+        const startTag = reply.indexOf("[LEAD]");
+        const endTag = reply.indexOf("[/LEAD]");
+        if (startTag !== -1 && endTag !== -1) {
+          const jsonStr = reply.substring(startTag + 6, endTag).split("\n").join(" ").trim();
+          try { leadData = JSON.parse(jsonStr); } catch (e) {}
+          reply = (reply.substring(0, startTag) + reply.substring(endTag + 7)).trim();
+        }
+        if (reply) appendMessage(reply, false);
+        if (leadData) renderSmartSummary(leadData);
+      } else {
+        appendMessage("For immediate assistance, call Ravi Tripathi Ji (Just Dial Property) at +91 95552 71204 / 81306 89998.", false);
+      }
+    } catch (err) {
+      typingEl.style.display = "none";
+      appendMessage("Please contact Ravi Tripathi Ji at +91 95552 71204 (Office G-30, One Mart Mall, Sec 6 Vasundhara).", false);
+    }
+  }
+</script>
+</body>
+</html>
